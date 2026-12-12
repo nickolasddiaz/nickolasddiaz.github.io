@@ -64,8 +64,13 @@
       class="link-primary"
       href="https://tenor.com/view/dababy-nuke-trigger-button-gif-3126293719315626815"
       >Tenor</a
-    >!!! I replaced the face of Trump with the face of DaBaby creating a
-    hilarious meme.
+    >
+    <a
+      class="link-primary"
+      href="https://klipy.com/static-memes/dababy-nuke-meme">Klipy</a
+    >
+    !!! I replaced the face of Trump with the face of DaBaby creating a hilarious
+    meme.
   </p>
   <br />
   <img
