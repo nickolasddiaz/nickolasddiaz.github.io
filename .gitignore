@@ -7,6 +7,7 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
+static-compressed
 
 # OS
 .DS_Store
@@ -24,10 +25,10 @@ vite.config.ts.timestamp-*
 
 # lock files
 bun.lock
-package-lock.json
+# package-lock.json
 
 # VScode
-.vscode/*
+# .vscode/*
 
 # Jetbrains
 .idea/

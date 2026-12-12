@@ -60,7 +60,7 @@
     "vitest-browser-svelte": "^3.1.0"
   },
   "dependencies": {
-    "@nickolasddiaz/physics-banner": "^1.0.0",
+    "@nickolasddiaz/physics-banner": "^1.1.0",
     "@sveltejs/adapter-static": "^4.0.0",
     "flexsearch": "^0.8.212"
   },

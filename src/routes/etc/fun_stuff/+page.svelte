@@ -12,11 +12,35 @@
 
   // title link image description invert
   const banners: [string, string, string, string, boolean][] = [
-    ["Code Pen", "https://codepen.io/nickolasddiaz/pens/public", codepen_pic, "HTML/CSS/JS web scripts", true],
-    ["Sketchfab", "https://sketchfab.com/NickolasDaniel", sketchfab, "Sketchfab for my 3D meshes", true],
-    ["Newgrounds", "https://nickolasdan.newgrounds.com", newground, "Newgrounds for my video games", false],
-    ["Itch.io", "https://nickolasdan.itch.io", itchio, " itch.io for my video games", false],
-  ]
+    [
+      "Code Pen",
+      "https://codepen.io/nickolasddiaz/pens/public",
+      codepen_pic,
+      "HTML/CSS/JS web scripts",
+      true,
+    ],
+    [
+      "Sketchfab",
+      "https://sketchfab.com/NickolasDaniel",
+      sketchfab,
+      "Sketchfab for my 3D meshes",
+      true,
+    ],
+    [
+      "Newgrounds",
+      "https://nickolasdan.newgrounds.com",
+      newground,
+      "Newgrounds for my video games",
+      false,
+    ],
+    [
+      "Itch.io",
+      "https://nickolasdan.itch.io",
+      itchio,
+      " itch.io for my video games",
+      false,
+    ],
+  ];
 </script>
 
 <MainContent>
@@ -43,8 +67,12 @@
     >!!! I replaced the face of Trump with the face of DaBaby creating a
     hilarious meme.
   </p>
-  <br>
-  <img class="place-self-center p-2 border-4 border-primary-300" src={dababy_nuke} alt="DaBaby Nuke" />
+  <br />
+  <img
+    class="place-self-center border-4 border-primary-300 p-2"
+    src={dababy_nuke}
+    alt="DaBaby Nuke"
+  />
 
   <br />
   <h2>My Minecraft Map</h2>
@@ -92,26 +120,25 @@
     <hr />
     <br />
     <a
-    href={link}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="flex flex-col md:flex-row justify-center w-full items-start gap-2.5 rounded-xl border border-gray-300 bg-white px-3.5 py-3 text-inherit no-underline shadow-[0_1px_4px_rgba(0,0,0,0.1)] dark:border-gray-700 dark:bg-gray-800"
-  >
-    <img
-      src={image}
-      alt="My codepen"
-      class="h-8 shrink-0 rounded-lg {invert? "dark:invert" : ""}"
-    />
-    <div class="min-w-0 flex-1">
-      <div
-        class="mb-0.5 items-center text-center text-[20px] leading-[1.4] text-gray-500"
-      >
-        {description}
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex w-full flex-col items-start justify-center gap-2.5 rounded-xl border border-gray-300 bg-white px-3.5 py-3 text-inherit no-underline shadow-[0_1px_4px_rgba(0,0,0,0.1)] md:flex-row dark:border-gray-700 dark:bg-gray-800"
+    >
+      <img
+        src={image}
+        alt="My codepen"
+        class="h-8 shrink-0 rounded-lg {invert ? 'dark:invert' : ''}"
+      />
+      <div class="min-w-0 flex-1">
+        <div
+          class="mb-0.5 items-center text-center text-[20px] leading-[1.4] text-gray-500"
+        >
+          {description}
+        </div>
       </div>
-    </div>
-  </a>
-  <br />
+    </a>
+    <br />
   {/each}
   <br />
-  
 </MainContent>

@@ -41,11 +41,10 @@ export default [
         isCode: false,
       },
       {
-        tab_name: "Code PDF",
-        resource: "/ai/project 2/code.pdf",
+        tab_name: "Code",
+        resource: "/ai/project 2/code.html",
         isCode: false,
       },
-      { tab_name: "Code", resource: "/ai/project 2/code.py", isCode: true },
     ],
   },
   {
@@ -67,11 +66,10 @@ export default [
         isCode: false,
       },
       {
-        tab_name: "Code PDF",
-        resource: "/ai/project 3/code.pdf",
+        tab_name: "Code",
+        resource: "/ai/project 3/code.html",
         isCode: false,
       },
-      { tab_name: "Code", resource: "/ai/project 3/code.py", isCode: true },
     ],
   },
   {

@@ -42,6 +42,12 @@
   // prettier-ignore
   const projects: [string, string, string, string, string, string, string, string][] = [
     // name, link, start date, end date, bulletpoints 1-4
+    ["COP-3604-High Availability Containerized AI Application Deployment Project", "https://github.com/nickolasddiaz/COP-3604-High-Availability-Containerized-AI-Application-Deployment-Project", "Nov 10, 2026", "Dec 10, 2026",
+     "An AI-powered tutor bot that ingests multi-document PDFs for practice questions.", 
+     "Deployed in GCP using Terraform and Docker.",
+     "PostgreSQL + pgvector, python flask and langchain for the app.",
+     "System monitoring and observability using Prometheus + Grafana."
+    ],
     ["COP-3604 Linux Infrastructure Observability Dashboard Project", "https://github.com/nickolasddiaz/COP-3604-Linux-Infrastructure-Observability-Dashboard-Project", "Oct 2, 2026", "Oct 18, 2026",
      "Uses asynchronous programing to gather metrics into a dashboard in GCP cloud.",
      "A reatime dashboard using Websockets and streamlit.",
@@ -172,7 +178,7 @@
 
   <h2>Certifications</h2>
   <hr />
-  <br>
+  <br />
   {#each certifications as [name, icon, verify_link, description, awarded_date, expires_date] (name)}
     <a
       href={verify_link}

@@ -11,10 +11,13 @@
   let { data }: Props = $props();
 
   function getextention(str: string) {
+    if (str.endsWith("Makefile")) return "make";
     let exten = str.split(".").pop();
     switch (exten) {
       case "h":
         return "cpp";
+      case "pl":
+        return "perl";
       case "s":
         return "asm";
       case "rkt":

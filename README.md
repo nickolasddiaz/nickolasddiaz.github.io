@@ -72,3 +72,10 @@ bun run formatCheck
 ```sh
 // prettier-ignore
 ```
+
+## convert ipynb to HTML
+
+```sh
+pip install nbconvert
+jupyter nbconvert --to html --template lab file.ipynb
+```

@@ -34,6 +34,11 @@ export default [
       ["Python", "/classes/py"],
       ["System Analysis", "/classes/system_analysis"],
       ["Languages", "/classes/programming_languages"],
+      ["Machine Learning", "/classes/machine_learning"],
+      ["Computer Security", "/classes/computer_security"],
+      ["Operating Systems", "/classes/operating_systems"],
+      ["UNIX Administration", "/classes/UNIX_administration"],
+      ["Computer Animation", "/classes/computer_animation"],
     ],
   },
   {
