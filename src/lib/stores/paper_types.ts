@@ -1,19 +1,19 @@
-import paperRaw from "#lib/data/papers_data.csv?raw";
-import { resolve } from "$app/paths";
+import paperRaw from '#lib/data/papers_data.csv?raw';
+import { resolve } from '$app/paths';
 
-import bar_chart from "#lib/assets/emoji/bar_chart.png";
-import book from "#lib/assets/emoji/book.png";
-import briefcase from "#lib/assets/emoji/briefcase.png";
-import classical_building from "#lib/assets/emoji/classical_building.png";
-import dancer from "#lib/assets/emoji/dancer.png";
-import dove_of_peace from "#lib/assets/emoji/dove_of_peace.png";
-import magnet from "#lib/assets/emoji/magnet.png";
-import notes from "#lib/assets/emoji/notes.png";
-import performing_arts from "#lib/assets/emoji/performing_arts.png";
-import shield from "#lib/assets/emoji/shield.png";
-import test_tube from "#lib/assets/emoji/test_tube.png";
+import bar_chart from '#lib/assets/emoji/bar_chart.png';
+import book from '#lib/assets/emoji/book.png';
+import briefcase from '#lib/assets/emoji/briefcase.png';
+import classical_building from '#lib/assets/emoji/classical_building.png';
+import dancer from '#lib/assets/emoji/dancer.png';
+import dove_of_peace from '#lib/assets/emoji/dove_of_peace.png';
+import magnet from '#lib/assets/emoji/magnet.png';
+import notes from '#lib/assets/emoji/notes.png';
+import performing_arts from '#lib/assets/emoji/performing_arts.png';
+import shield from '#lib/assets/emoji/shield.png';
+import test_tube from '#lib/assets/emoji/test_tube.png';
 
-import speech_balloon from "#lib/assets/emoji/speech_balloon.png";
+import speech_balloon from '#lib/assets/emoji/speech_balloon.png';
 
 type emoji = string;
 type color = string;
@@ -27,65 +27,65 @@ export interface paper_type {
 
 export const topic_types: Record<topic, paper_type> = {
   Statistics: {
-    emoji: "📊",
-    background_color: "Beige",
-    pic: bar_chart,
+    emoji: '📊',
+    background_color: 'Beige',
+    pic: bar_chart
   },
   Literature: {
-    emoji: "📖",
-    background_color: "OrangeRed",
-    pic: book,
+    emoji: '📖',
+    background_color: 'OrangeRed',
+    pic: book
   },
   Business: {
-    emoji: "💼",
-    background_color: "SteelBlue",
-    pic: briefcase,
+    emoji: '💼',
+    background_color: 'SteelBlue',
+    pic: briefcase
   },
   History: {
-    emoji: "🏛️",
-    background_color: "Wheat",
-    pic: classical_building,
+    emoji: '🏛️',
+    background_color: 'Wheat',
+    pic: classical_building
   },
   Spanish: {
-    emoji: "💃",
-    background_color: "BlueViolet",
-    pic: dancer,
+    emoji: '💃',
+    background_color: 'BlueViolet',
+    pic: dancer
   },
   Bible: {
-    emoji: "🕊️",
-    background_color: "LightSeaGreen",
-    pic: dove_of_peace,
+    emoji: '🕊️',
+    background_color: 'LightSeaGreen',
+    pic: dove_of_peace
   },
   Physics: {
-    emoji: "🧲",
-    background_color: "Khaki",
-    pic: magnet,
+    emoji: '🧲',
+    background_color: 'Khaki',
+    pic: magnet
   },
   Music: {
-    emoji: "🎶",
-    background_color: "Orchid",
-    pic: notes,
+    emoji: '🎶',
+    background_color: 'Orchid',
+    pic: notes
   },
   Ethics: {
-    emoji: "🎭",
-    background_color: "Turquoise",
-    pic: performing_arts,
+    emoji: '🎭',
+    background_color: 'Turquoise',
+    pic: performing_arts
   },
   Cybersecurity: {
-    emoji: "🛡️",
-    background_color: "BlueViolet",
-    pic: shield,
+    emoji: '🛡️',
+    background_color: 'BlueViolet',
+    pic: shield
   },
   Communication: {
-    emoji: "💬",
-    background_color: "SkyBlue",
-    pic: speech_balloon,
+    emoji: '💬',
+    background_color: 'SkyBlue',
+    pic: speech_balloon
   },
   Chemistry: {
-    emoji: "🧪",
-    background_color: "CornflowerBlue",
-    pic: test_tube,
-  },
+    emoji: '🧪',
+    background_color: 'CornflowerBlue',
+    pic: test_tube
+  }
 };
 
 export interface Paper {
@@ -102,15 +102,15 @@ export let total_pages: number = 0;
 export let total_words: number = 0;
 
 for (const line of paperRaw.split(/\r?\n/)) {
-  if (line === "") {
+  if (line === '') {
     continue;
   }
-  const values = line.split(",");
+  const values = line.split(',');
 
   let title = values[0]!;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const url = resolve(`/papers/${encodeURIComponent(title)}.pdf` as any);
-  title = title.replace("_", "'");
+  title = title.replace('_', "'");
   const date = new Date(values[1]!); // ISO 8601 format (YYYY-MM-DD)
   const topic = values[2]!;
   const page_count = Number(values[3]);
@@ -128,7 +128,7 @@ export const FILTYPE = {
   Page: 3,
   Word: 4,
   Alph: 5,
-  Rev: 6,
+  Rev: 6
 } as const;
 
 function compare<T extends Date>(a: T, b: T): number {

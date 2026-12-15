@@ -6,27 +6,32 @@ interface Paths {
 
 export default [
   {
-    title: "About",
-    emoji: "👤",
+    title: 'About',
+    emoji: '👤',
     paths: [
-      ["Career Summary", "/about_me/career_summary"],
-      ["Academic Papers", "/about_me/papers"],
-    ],
+      ['Career Summary', '/about_me/career_summary'],
+      ['Academic Papers', '/about_me/papers']
+    ]
   },
   {
-    title: "Portfolio",
-    emoji: "💼",
+    title: 'Portfolio',
+    emoji: '💼',
     paths: [
-      ["Awards", "/portfolio/awards"],
-      ["Leetcode", "/portfolio/leetcode"],
-    ],
+      ['Awards', '/portfolio/awards'],
+      ['Leetcode', '/portfolio/leetcode']
+    ]
   },
   {
-    title: "etc.",
-    emoji: "⛳",
-    paths: [
-      ["Class History", "/classes"],
-      ["Fun Stuff", "/etc/fun_stuff"],
-    ],
+    title: 'Blog',
+    emoji: '✍️',
+    paths: [['Blog', '/blog']]
   },
+  {
+    title: 'etc.',
+    emoji: '⛳',
+    paths: [
+      ['Class History', '/classes'],
+      ['Fun Stuff', '/etc/fun_stuff']
+    ]
+  }
 ] as Paths[];

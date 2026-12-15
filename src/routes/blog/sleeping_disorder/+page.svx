@@ -1,0 +1,213 @@
+---
+title: Idiopathic Hypersomnia
+date: 2026-12-15
+description: How I suffered form Idiopathic Hypersomnia for years.
+tags:
+  - Sleep
+  - Health
+  - Idiopathic
+  - Hypersomnia
+  - Sleeping
+  - Disorder
+---
+
+## What is Idiopathic hypersomnia
+
+Idiopathic hypersomnia is a chronic neurological sleep disorder that causes severe daytime sleepiness and a strong need to sleep,
+even after a full or unusually long night of rest. The "Idiopathic" means the cause is unknown and there is no explaination of why is occurs.
+
+## My Symptoms
+
+It causes me to sleep around 12 hours a day but it can varry from 11 to 13 hours a day on some unknown occasions. I had it for around 3 years
+starting around January 1st 2024 and ongoing. I have to get the whole 12 hours of sleep, even skiping out even 30 minutes of sleep will cause me to be unproductive
+the entire day, sometimes even with the full amount of sleep I still feel tired throughout the day. I almost never wake up in the middle of my sleeps, I sleep the entire night uninterrupted.
+Loosing 4 hours everyday is extremely tough on me, it really squeezes my time, forcing me to work all the time, including every single weekend to catch up to my work.
+I tend not to hide my disorder among my peers as it often causes a reduction of empathy on me which I prefer to avoid. There is no changes that I can remember that
+changed between the time before and after the sleeping disorder occured. This is as much information I could give as any tests were inconclusive.
+I was at a situation where I was expecting the doctors to give me more information about it and they were wanting me to give more information.
+The area of medicine is not well defined enough sleeping disorders like this especially since the brain is the most complex orgain in the human body.
+
+I had several tests done to try to rule out several causes/disorders that can happen.
+I have taken a blood test, a at home sleep test and a brain scan with and without contrast with a MRI machine.
+I tried to get a sleep study but failed to do so as the insurance denied it.
+I have listed the tests I took, shown below.
+
+## Blood Test
+
+Here is the [Blood Test PDF](</sleep_disorder/lab results 064ebf82-7558-409f-9749-93cd62c18f6d.pdf>). Everything below is a formated table of it.
+
+**CBC With Differential/Platelet**
+
+| Test                   | Current Result and Flag | Units    | Reference Interval |
+| ---------------------- | ----------------------- | -------- | ------------------ |
+| WBC                    | 5.8                     | x10E3/uL | 3.4-10.8           |
+| RBC                    | 4.82                    | x10E6/uL | 4.14-5.80          |
+| Hemoglobin             | 14.4                    | g/dL     | 13.0-17.7          |
+| Hematocrit             | 43.8                    | %        | 37.5-51.0          |
+| MCV                    | 91                      | fL       | 79-97              |
+| MCH                    | 29.9                    | pg       | 26.6-33.0          |
+| MCHC                   | 32.9                    | g/dL     | 31.5-35.7          |
+| RDW                    | 12.4                    | %        | 11.6-15.4          |
+| Platelets              | 179                     | x10E3/uL | 150-450            |
+| Neutrophils            | 52                      | %        | Not Estab.         |
+| Lymphs                 | 35                      | %        | Not Estab.         |
+| Monocytes              | 10                      | %        | Not Estab.         |
+| Eos                    | 3                       | %        | Not Estab.         |
+| Basos                  | 0                       | %        | Not Estab.         |
+| Neutrophils (Absolute) | 3.0                     | x10E3/uL | 1.4-7.0            |
+| Lymphs (Absolute)      | 2.0                     | x10E3/uL | 0.7-3.1            |
+| Monocytes(Absolute)    | 0.6                     | x10E3/uL | 0.1-0.9            |
+| Eos (Absolute)         | 0.2                     | x10E3/uL | 0.0-0.4            |
+| Baso (Absolute)        | 0.0                     | x10E3/uL | 0.0-0.2            |
+| Immature Granulocytes  | 0                       | %        | Not Estab.         |
+| Immature Grans (Abs)   | 0.0                     | x10E3/uL | 0.0-0.1            |
+
+**Metabolic Panel**
+
+| Test                  | Current Result and Flag | Units       | Reference Interval |
+| --------------------- | ----------------------- | ----------- | ------------------ |
+| Glucose               | 90                      | mg/dL       | 70-99              |
+| BUN                   | 11                      | mg/dL       | 6-20               |
+| Creatinine            | 1.05                    | mg/dL       | 0.76-1.27          |
+| eGFR                  | 104                     | mL/min/1.73 | >59                |
+| BUN/Creatinine Ratio  | 10                      |             | 9-20               |
+| Sodium                | 137                     | mmol/L      | 134-144            |
+| Potassium             | 4.5                     | mmol/L      | 3.5-5.2            |
+| Chloride              | 1                       | mmol/L      | 96-106             |
+| Carbon Dioxide, Total | 24                      | mmol/L      | 20-29              |
+| Calcium               | 9.8                     | mg/dL       | 8.7-10.2           |
+| Protein, Total        | 7.2                     | g/dL        | 6.0-8.5            |
+| Albumin               | 4.5                     | g/dL        | 4.3-5.2            |
+| Globulin, Total       | 2.7                     | g/dL        | 1.5-4.5            |
+| A/G Ratio             | 1.7                     |             | 1.2-2.2            |
+| Bilirubin, Total      | 0.4                     | mg/dL       | 0.0-1.2            |
+| Alkaline Phosphatase  | 76                      | IU/L        | 51-125             |
+| AST (SGOT)            | 23                      | IU/L        | 0-40               |
+| ALT (SGPT)            | 30                      | IU/L        | 0-44               |
+
+**Urinalysis, Routine**
+
+| Test                  | Current Result and Flag | Units | Reference Interval |
+| --------------------- | ----------------------- | ----- | ------------------ |
+| Urinalysis Gross Exam |                         |       |                    |
+| Specific Gravity      | 1.022                   |       | 1.005-1.030        |
+| pH                    | 6.5                     |       | 5.0-7.5            |
+| Urine-Color           | Yellow                  |       | Yellow             |
+| Appearance            | Clear                   |       | Clear              |
+| WBC Esterase          | Negative                |       | Negative           |
+| Protein               | Negative                |       | Negative/Trace     |
+| Glucose               | Negative                |       | Negative           |
+| Ketones               | Negative                |       | Negative           |
+| Occult Blood          | Negative                |       | Negative           |
+| Bilirubin             | Negative                |       | Negative           |
+| Urobilinogen,Semi-Qn  | 0.2                     | mg/dL | 0.2-1.0            |
+| Nitrite, Urine        | Negative                |       | Negative           |
+
+**Lipid Panel**
+
+| Test                 | Current Result and Flag | Previous Result and Date | Units | Reference Interval |
+| -------------------- | ----------------------- | ------------------------ | ----- | ------------------ |
+| Cholesterol, Total   | 184                     |                          | mg/dL | 100-199            |
+| Triglycerides        | 89                      |                          | mg/dL | 0-149              |
+| HDL Cholesterol      | 32                      | Low                      | mg/dL | >39                |
+| VLDL Cholesterol Cal | 17                      |                          | mg/dL | 5-40               |
+| LDL Chol Calc (NIH)  | 135                     | High                     | mg/dL | 0-99               |
+
+**Hemoglobin A1c**
+
+| Test          | Current Result and Flag | Units | Reference Interval |         |
+| ------------- | ----------------------- | ----- | ------------------ | ------- |
+| Hemoglobin A1 | 5.4                     |       | %                  | 4.8-5.6 |
+
+**Thyroxine (T4) Free, Direct**
+
+| Test            | Current Result and Flag | Units | Reference Interval |
+| --------------- | ----------------------- | ----- | ------------------ |
+| T4,Free(Direct) | 1.29                    | ng/dL | 0.82-1.77          |
+
+**TSH**
+
+| Test | Current Result and Flag | Units  | Reference Interval |
+| ---- | ----------------------- | ------ | ------------------ |
+| TSH  | 1.790                   | uIU/mL | 0.450-4.500        |
+
+**Vitamin D, 25-Hydroxy**
+
+| Test                  | Current Result and Flag | Units | Reference Interval |
+| --------------------- | ----------------------- | ----- | ------------------ |
+| Vitamin D, 25-Hydroxy | 40.5                    | ng/mL | 30.0-100.0         |
+
+**Uric Acid**
+
+| Test      | Current Result and Flag | Units | Reference Interval |
+| --------- | ----------------------- | ----- | ------------------ |
+| Uric Acid | 6.2                     | mg/dL | 3.8-8.4            |
+
+## At Home Sleep Test
+
+Here is the [At Home Sleep Test PDF](</sleep_disorder/sleepStudy.pdf>). Everything below is a formated table of it.
+
+**Physician's Clinical Interpretation Impression:**
+No significant sleep apnea during the recorded time. There are occasional respiratory events; however, the frequency
+does not rise to the level generally felt to be clinically significant.
+
+- Normal apnea hypopnea index (AHi).
+
+- Episodes of bradycardia (sleep heart rate < 40 beats per minute) were noted as well as episodes of tachycardia (sleep heart rate > 90 beats per minute) were noted.
+
+**Recommendations:**
+
+- Home sleep testing may underestimate the degree of sleep disordered breathing. If daytime sleepiness or other symptoms remain a concern, then return to sleep clinic for consideration of in-lab polysomnography is recommended.
+
+- Avoid operation of a motor vehicle or dangerous equipment and other activities requiring alertness when feeling drowsy, excessively sleepy, or mentally fatigued.
+
+- Clinical correlation is required.
+
+| Oxygen Data                         | 3%             |
+| ----------------------------------- | -------------- |
+| Apnea-Hypopnea Index (AHI)          | 4.6            |
+| Obstructive Index (OAI)             | 4.6            |
+| Central Index (CAI)                 | 0.0            |
+| Respiratory Disturbance Index (RDI) | 4.6            |
+| Oxygen Desaturation Index (ODI)     | 0.9            |
+| Min SpO2                            | 92             |
+| Mean SpO2                           | 98             |
+| Max SpO2                            | 98             |
+| Time < 90%                          | 0.0 min / 0.0% |
+| Time < 88%                          | 0.0 min / 0.0% |
+| Time < 80%                          | 0.0 min / 0.0% |
+
+**Oxygen Saturation**
+
+![Alt text](</sleep_disorder/Oxygen Saturation.webp>)
+
+**Heart Rate**
+
+![Alt text](</sleep_disorder/Heart Rate.webp>)
+
+**Sleep**
+
+![Alt text](</sleep_disorder/Sleep.webp>)
+
+|           | **Duration** | **Percent** |
+| --------- | ------------ | ----------- |
+| **Wake**  | 2h 21m       | 21.7%       |
+| **Light** | 3h 40m       | 34.0%       |
+| **Deep**  | 2h 35m       | 22.4%       |
+| **REM**   | 2h 22m       | 21.9%       |
+
+| Total Recording Time | Lights Off | Lights On | Total Sleep TIme | Sleep Efficiency | Sleep Latency | Wake After Sleep Onset |
+| -------------------- | ---------- | --------- | ---------------- | ---------------- | ------------- | ---------------------- |
+| 10h 49m              | 01:41 AM   | 11:27 AM  | 8h 28m           | 78.3%            | 14m           | 2h 7m                  |
+
+| **Heart Rate (Sleep)** |     | **Time In Range**       |                |
+| ---------------------- | --- | ----------------------- | -------------- |
+| **Minimum**            | 36  | % time between 140 - 90 | 0m (0.1%)      |
+| **Mean**               | 53  | % time between 89 - 50  | 6h 4m (72.0%)  |
+| **Maximum**            | 96  | % time between 49 - 20  | 1h 48m (21.4%) |
+
+## Brain Scan with and without Contrast with a MRI machine
+
+Here is the zip [MRI Brain Scan](</sleep_disorder/MR BRAIN WITHOUT AND WITH CONTRAST(70553).zip>).
+Download the zip and you can view in in a IMAIOS DICOM Viewer like [this](https://www.imaios.com/en/imaios-dicom-viewer)
+It contains hundreds of images.

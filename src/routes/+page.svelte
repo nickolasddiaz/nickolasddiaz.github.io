@@ -1,27 +1,21 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import MainContent from "#lib/components/MainContent.svelte";
-  import PhysicsBanner from "@nickolasddiaz/physics-banner";
-  import ascii_art from "#lib/data/ascii_art.txt?raw";
+  import { onMount } from 'svelte';
+  import PhysicsBanner from '@nickolasddiaz/physics-banner';
+  import ascii_art from '#lib/data/ascii_art.txt?raw';
 
-  import AWS_Dev from "#lib/assets/AWS_Certified_Developer.webp";
-  import CCNAImg from "#lib/assets/ccna-logo.webp";
-  import CySAImg from "#lib/assets/CySA+.webp";
-  import AImg from "#lib/assets/A+.webp";
-  import SecurityImg from "#lib/assets/Security+.webp";
-  import socialData from "#lib/stores/social_media.js";
+  import AWS_Dev from '#lib/assets/AWS_Certified_Developer.webp';
+  import CCNAImg from '#lib/assets/ccna-logo.webp';
+  import CySAImg from '#lib/assets/CySA+.webp';
+  import AImg from '#lib/assets/A+.webp';
+  import SecurityImg from '#lib/assets/Security+.webp';
+  import socialData from '#lib/stores/social_media.js';
 
-  import { resolve } from "$app/paths";
+  import { resolve } from '$app/paths';
 
   let canvas: HTMLCanvasElement;
 
   onMount(async () => {
-    const physics_banner = new PhysicsBanner(
-      canvas,
-      "/fonts/courier-prime-latin-400-normal.woff",
-      "#00ff22",
-      16,
-    );
+    const physics_banner = new PhysicsBanner(canvas, '/fonts/courier-prime-latin-400-normal.woff', '#00ff22', 16);
     await physics_banner.setup();
     physics_banner.enable_bounds(true);
     physics_banner.spawn_string(ascii_art);
@@ -115,133 +109,119 @@
   };
 </script>
 
-<MainContent>
-  <br />
-  <canvas
-    bind:this={canvas}
-    class="mx-auto block h-auto w-[90vw] border border-solid border-primary-600 lg:w-[50vw]"
-  ></canvas>
-  <br />
-  <h2>Biography</h2>
-  <p>Hello this is Nickolas Diaz.</p>
+<canvas bind:this={canvas} class="mx-auto block h-auto w-[90vw] border border-solid border-primary-600 lg:w-[50vw]"
+></canvas>
+<br />
+<h2>Biography</h2>
+<p>
+  Computer Science student at Florida Polytechnic University specializing in software engineering and IT. Equipped with a diverse technical skillset - spanning C++, Java, Python, and full-stack web security - and backed by certifications like the CCNA and CySA+.
+</p>
 
-  <br />
-  <h2>Education</h2>
-  <hr />
-  <br />
-  {#each education as [name, degree, location, degree_level, start_date, end_date] (name)}
-    <div
-      class="mb-3.75 flex flex-col gap-2 rounded-[10px] border border-primary-100 bg-white p-5 shadow-(--shadow) dark:border-gray-700 dark:bg-gray-800"
-    >
-      <div
-        class="flex w-full items-center justify-between text-gray-600 dark:text-gray-200"
-      >
-        <span><strong>{name}</strong></span>
-        <span class="text-xs text-gray-400 dark:text-gray-400"
-          >{start_date} - {end_date}</span
-        >
-      </div>
-      <p class="text-sm text-gray-600 dark:text-gray-300">
-        {degree_level} in {degree} - {location}
-      </p>
-    </div>
-  {/each}
-
-  <h2>Projects</h2>
-  <hr />
-  <br />
-  {#each projects as [name, link, start_date, end_date, bullet_1, bullet_2, bullet_3, bullet_4] (name)}
-    <a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mb-2.5 block rounded-md border-l-3 border-l-gray-200 bg-white px-3.75 py-3 transition-all duration-200 hover:border-l-primary-400 hover:bg-gray-200 dark:border-l-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
-    >
-      <div
-        class="flex w-full items-center justify-between text-gray-600 dark:text-gray-200"
-      >
-        <span><strong>{name}</strong></span>
-        <span class="text-xs text-gray-400 dark:text-gray-400"
-          >{start_date} - {end_date}</span
-        >
-      </div>
-      <ul
-        class="my-2 list-inside list-disc text-sm text-gray-600 marker:text-primary-700 dark:text-gray-300 dark:marker:text-primary-300"
-      >
-        <li>{bullet_1}</li>
-        <li>{bullet_2}</li>
-        <li>{bullet_3}</li>
-        <li>{bullet_4}</li>
-      </ul>
-    </a>
-  {/each}
-
-  <h2>Certifications</h2>
-  <hr />
-  <br />
-  {#each certifications as [name, icon, verify_link, description, awarded_date, expires_date] (name)}
-    <a
-      href={verify_link}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mb-2.5 flex items-center gap-4 rounded-md border-l-3 border-l-gray-200 bg-white px-4 py-3 transition-all duration-200 hover:border-l-primary-400 hover:bg-gray-200 dark:border-l-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
-    >
-      <div class="flex h-12 w-12 shrink-0 items-center justify-center">
-        <img
-          src={resolve(icon as any)}
-          alt={name}
-          class="max-h-full max-w-full object-contain mix-blend-multiply dark:mix-blend-normal"
-        />
-      </div>
-      <div class="min-w-0 flex-1">
-        <div
-          class="mb-1 flex w-full items-center justify-between text-gray-600 dark:text-gray-200"
-        >
-          <span class="truncate"><strong>{name}</strong></span>
-          <span class="text-xs text-gray-400"
-            >Awarded: {awarded_date} - Expires: {expires_date}</span
-          >
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-300">{description}</p>
-      </div>
-    </a>
-  {/each}
-
-  <br />
-  <h2>Skills</h2>
-  <hr />
-  <br />
-  {#each Object.entries(etc) as [category, items] (category)}
-    <div
-      class="mb-3.75 flex flex-col gap-2 rounded-[10px] border border-primary-100 bg-white p-5 shadow-(--shadow) dark:border-gray-700 dark:bg-gray-800"
-    >
-      <strong class="text-gray-600 dark:text-gray-200">{category}</strong>
-      <span class="text-sm text-gray-600 dark:text-gray-300">
-        {items.join(", ")}
+<br />
+<h2>Education</h2>
+<hr />
+<br />
+{#each education as [name, degree, location, degree_level, start_date, end_date] (name)}
+  <div
+    class="mb-3.75 flex flex-col gap-2 rounded-[10px] border border-primary-100 bg-white p-5 shadow-(--shadow) dark:border-gray-700 dark:bg-gray-800"
+  >
+    <div class="flex w-full items-center justify-between text-gray-600 dark:text-gray-200">
+      <span><strong>{name}</strong></span>
+      <span class="text-xs text-gray-400 dark:text-gray-400">
+        {start_date} - {end_date}
       </span>
     </div>
-  {/each}
-  <br />
-  <h2>Social Media</h2>
-  <hr />
-  <br />
-  <div
-    class="grid grid-cols-[repeat(auto-fit,minmax(100px,max-content))] justify-center gap-4 p-5"
-  >
-    {#each Object.entries(socialData) as [key, value] (key)}
-      <a
-        href={value.link}
-        title={value.title}
-        class="group flex flex-col items-center rounded-lg border border-primary-100 p-3 text-center text-gray-700 shadow-md transition-shadow hover:shadow-sm hover:shadow-primary-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
-      >
-        <img src={value.img} alt={value.title} class="mb-2 h-10 w-10" />
-        <span
-          class="group-hover:text-primary-500 dark:group-hover:text-primary-300"
-          >{value.title}</span
-        >
-      </a>
-    {/each}
+    <p class="text-sm text-gray-600 dark:text-gray-300">
+      {degree_level} in {degree} - {location}
+    </p>
   </div>
-  <br />
-  <br />
-</MainContent>
+{/each}
+
+<h2>Projects</h2>
+<hr />
+<br />
+{#each projects as [name, link, start_date, end_date, bullet_1, bullet_2, bullet_3, bullet_4] (name)}
+  <a
+    href={link}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mb-2.5 block rounded-md border-l-3 border-l-gray-200 bg-white px-3.75 py-3 transition-all duration-200 hover:border-l-primary-400 hover:bg-gray-200 dark:border-l-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+  >
+    <div class="flex w-full items-center justify-between text-gray-600 dark:text-gray-200">
+      <span><strong>{name}</strong></span>
+      <span class="text-xs text-gray-400 dark:text-gray-400">
+        {start_date} - {end_date}
+      </span>
+    </div>
+    <ul
+      class="my-2 list-inside list-disc text-sm text-gray-600 marker:text-primary-700 dark:text-gray-300 dark:marker:text-primary-300"
+    >
+      <li>{bullet_1}</li>
+      <li>{bullet_2}</li>
+      <li>{bullet_3}</li>
+      <li>{bullet_4}</li>
+    </ul>
+  </a>
+{/each}
+
+<h2>Certifications</h2>
+<hr />
+<br />
+{#each certifications as [name, icon, verify_link, description, awarded_date, expires_date] (name)}
+  <a
+    href={verify_link}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mb-2.5 flex items-center gap-4 rounded-md border-l-3 border-l-gray-200 bg-white px-4 py-3 transition-all duration-200 hover:border-l-primary-400 hover:bg-gray-200 dark:border-l-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+  >
+    <div class="flex h-12 w-12 shrink-0 items-center justify-center">
+      <img
+        src={icon}
+        alt={name}
+        class="max-h-full max-w-full object-contain mix-blend-multiply dark:mix-blend-normal"
+      />
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="mb-1 flex w-full items-center justify-between text-gray-600 dark:text-gray-200">
+        <span class="truncate"><strong>{name}</strong></span>
+        <span class="text-xs text-gray-400">
+          Awarded: {awarded_date} - Expires: {expires_date}
+        </span>
+      </div>
+      <p class="text-sm text-gray-600 dark:text-gray-300">{description}</p>
+    </div>
+  </a>
+{/each}
+
+<br />
+<h2>Skills</h2>
+<hr />
+<br />
+{#each Object.entries(etc) as [category, items] (category)}
+  <div
+    class="mb-3.75 flex flex-col gap-2 rounded-[10px] border border-primary-100 bg-white p-5 shadow-(--shadow) dark:border-gray-700 dark:bg-gray-800"
+  >
+    <strong class="text-gray-600 dark:text-gray-200">{category}</strong>
+    <span class="text-sm text-gray-600 dark:text-gray-300">
+      {items.join(', ')}
+    </span>
+  </div>
+{/each}
+<br />
+<h2>Social Media</h2>
+<hr />
+<br />
+<div class="grid grid-cols-[repeat(auto-fit,minmax(100px,max-content))] justify-center gap-4 p-5">
+  {#each Object.entries(socialData) as [key, value] (key)}
+    <a
+      href={value.link}
+      title={value.title}
+      class="group flex flex-col items-center rounded-lg border border-primary-100 p-3 text-center text-gray-700 shadow-md transition-shadow hover:shadow-sm hover:shadow-primary-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+    >
+      <img src={value.img} alt={value.title} class="mb-2 h-10 w-10" />
+      <span class="group-hover:text-primary-500 dark:group-hover:text-primary-300">
+        {value.title}
+      </span>
+    </a>
+  {/each}
+</div>

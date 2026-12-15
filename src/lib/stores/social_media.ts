@@ -1,7 +1,7 @@
-import github from "#lib/assets/social_media/github.svg";
-import linkedin from "#lib/assets/social_media/linkedin.svg";
-import handshake from "#lib/assets/social_media/handshake.svg";
-import leetcode from "#lib/assets/social_media/leetcode.svg";
+import github from '#lib/assets/social_media/github.svg';
+import linkedin from '#lib/assets/social_media/linkedin.svg';
+import handshake from '#lib/assets/social_media/handshake.svg';
+import leetcode from '#lib/assets/social_media/leetcode.svg';
 
 interface media {
   title: string;
@@ -11,23 +11,23 @@ interface media {
 
 export default [
   {
-    title: "Linkedin",
+    title: 'Linkedin',
     img: linkedin,
-    link: "https://www.linkedin.com/in/nickolas-diaz-937222242/",
+    link: 'https://www.linkedin.com/in/nickolas-diaz-937222242/'
   },
   {
-    title: "Handshake",
+    title: 'Handshake',
     img: handshake,
-    link: "https://floridapoly.joinhandshake.com/profiles/hezpcr",
+    link: 'https://floridapoly.joinhandshake.com/profiles/hezpcr'
   },
   {
-    title: "Github",
+    title: 'Github',
     img: github,
-    link: "https://github.com/nickolasddiaz",
+    link: 'https://github.com/nickolasddiaz'
   },
   {
-    title: "Leetcode",
+    title: 'Leetcode',
     img: leetcode,
-    link: "https://leetcode.com/u/nickolasddiaz/",
-  },
+    link: 'https://leetcode.com/u/nickolasddiaz/'
+  }
 ] as media[];

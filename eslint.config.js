@@ -1,23 +1,17 @@
 // eslint.config.js
-import { loadConfig } from "@sveltejs/load-config";
-import { defineConfig } from "eslint/config";
-import globals from "globals";
-import js from "@eslint/js";
-import ts from "typescript-eslint";
-import svelte from "eslint-plugin-svelte";
+import { loadConfig } from '@sveltejs/load-config';
+import { defineConfig } from 'eslint/config';
+import globals from 'globals';
+import js from '@eslint/js';
+import ts from 'typescript-eslint';
+import svelte from 'eslint-plugin-svelte';
 // import espree from 'espree';
 
-const svelteConfig = (await loadConfig("./", { traverse: false }))?.config;
+const svelteConfig = (await loadConfig('./', { traverse: false }))?.config;
 
 export default defineConfig(
   {
-    ignores: [
-      "static/**",
-      "build/**",
-      ".svelte-kit/**",
-      ".github/**",
-      "node_modules/**",
-    ],
+    ignores: ['static/**', 'build/**', '.svelte-kit/**', '.github/**', 'node_modules/**']
   },
   js.configs.recommended,
   ts.configs.recommended,
@@ -26,18 +20,18 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         // Keep this consistent for TypeScript and Svelte files to avoid project reloads.
-        extraFileExtensions: [".svelte"],
+        extraFileExtensions: ['.svelte']
       },
       globals: {
-        ...globals.browser,
+        ...globals.browser
         // for Sveltekit in non-SPA mode
         // ...globals.node
-      },
-    },
+      }
+    }
     // ...
   },
   {
-    files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
+    files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     // See more details at: https://typescript-eslint.io/packages/parser/
     languageOptions: {
       parserOptions: {
@@ -45,7 +39,7 @@ export default defineConfig(
         // Specify a parser for each language, if needed:
         parser: {
           ts: ts.parser,
-          typescript: ts.parser,
+          typescript: ts.parser
           // js: espree,            // add `import espree from 'espree'`
         },
 
@@ -60,14 +54,14 @@ export default defineConfig(
         //     typescript: undefined
         //   }
         // }
-        svelteConfig,
-      },
-    },
+        svelteConfig
+      }
+    }
   },
   {
     rules: {
       // Override or add rule settings here, such as:
       // 'svelte/rule-name': 'error'
-    },
-  },
+    }
+  }
 );

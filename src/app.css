@@ -1,13 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@source "./src/**/*.{html,js,svelte,ts,md}";
-@source "../node_modules/flowbite-svelte/**/*.{html,js,svelte,ts}";
-@source "../node_modules/flowbite-svelte-icons/**/*.{html,js,svelte,ts}";
-@source "../node_modules/flowbite-svelte-blocks/**/*.{html,js,svelte,ts}";
+@source './src/**/*.{html,js,svelte,ts,md}';
+@source '../node_modules/flowbite-svelte/**/*.{html,js,svelte,ts}';
+@source '../node_modules/flowbite-svelte-icons/**/*.{html,js,svelte,ts}';
+@source '../node_modules/flowbite-svelte-blocks/**/*.{html,js,svelte,ts}';
 
-@plugin "flowbite/plugin";
+@plugin 'flowbite/plugin';
 
 @theme {
   --z-index-100: 100;
@@ -39,7 +40,7 @@
 
 @layer base {
   button,
-  [role="button"] {
+  [role='button'] {
     cursor: pointer;
   }
 }
