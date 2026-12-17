@@ -12,6 +12,7 @@
 - Youtube Embed
 - Web3Forms
 - Super Sitemap
+- Mdsvex
 
 ## Install
 
@@ -61,19 +62,19 @@ bun run format
 bun run formatCheck
 ```
 
-## disable eslint
+## Disable eslint
 
 ```sh
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ```
 
-## disable prettier
+## Disable prettier
 
 ```sh
 // prettier-ignore
 ```
 
-## convert ipynb to HTML
+## Convert ipynb to HTML
 
 ```sh
 pip install nbconvert

@@ -114,7 +114,9 @@
 <br />
 <h2>Biography</h2>
 <p>
-  Computer Science student at Florida Polytechnic University specializing in software engineering and IT. Equipped with a diverse technical skillset - spanning C++, Java, Python, and full-stack web security - and backed by certifications like the CCNA and CySA+.
+  Computer Science student at Florida Polytechnic University specializing in software engineering and IT. Equipped with
+  a diverse technical skillset - spanning C++, Java, Python, and full-stack web security - and backed by certifications
+  like the CCNA and CySA+.
 </p>
 
 <br />

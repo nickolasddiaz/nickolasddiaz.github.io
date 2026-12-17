@@ -1,17 +1,17 @@
 export const class_showcase: Record<string, string> = {
-  AI: '/classes/ai',
+  'Artificial Intelligence': '/classes/ai',
   Architecture: '/classes/architecture',
   'C++': '/classes/cpp',
+  'Computer Animation': '/classes/computer_animation',
   'Database 1': '/classes/database',
   Graphics: '/classes/computer_graphics',
-  Python: '/classes/py',
-  'System Analysis': '/classes/system_analysis',
+  IT: '/classes/IT',
   Languages: '/classes/programming_languages',
   'Machine Learning': '/classes/machine_learning',
-  'Computer Security': '/classes/computer_security',
   'Operating Systems': '/classes/operating_systems',
-  'UNIX Administration': '/classes/UNIX_administration',
-  'Computer Animation': '/classes/computer_animation'
+  Python: '/classes/py',
+  'Senior Design': '/classes/senior_design',
+  'System Analysis': '/classes/system_analysis'
 };
 
 export const class_history: Record<string, Record<string, string>> = {

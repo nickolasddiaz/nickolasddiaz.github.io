@@ -3,7 +3,7 @@
   import AccordionTabs from '#lib/components/AccordionTabs.svelte';
 </script>
 
-<h2>Artificial Intelligence</h2>
+<h2>Python</h2>
 <hr />
 <br />
 <p>Here is all of my homework, labs, and exams from python at Cypress College Spring 2023</p>
