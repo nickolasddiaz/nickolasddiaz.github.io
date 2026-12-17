@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+
+  
+body {
+
+font-family: Arial, Helvetica, sans-serif;
+background-Color: #758bfd;
+
+}
+
+.navbar {
+  width: 100%;
+  background-Color: #B8E2C8;
+  overflow: auto;
+}
+
+.navbar a {
+  float: left;
+  padding: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+
+}
+
+.navbar a:hover {
+  background-color: #000;
+}
+
+
+.active {
+  cursor: pointer;
+  onclick: openNav();
+
+}
+
+@media screen and (max-width: 500px) {
+  .navbar a {
+    float: none;
+    display: block;
+  }
+}
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+#main {
+  transition: margin-left .5s;
+  
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+.fa {
+  font-size: 25px;
+  width: 25px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.fa:hover {
+    opacity: 0.7;
+}
+.fa-linkedin {
+  background: none;
+  color: white;
+}
+
+.fa-github {
+  background: none;
+  color: white;
+}
+.write {
+  color: #F0F4EF;
+  width: 80%;
+  padding: 25px;
+  margin: auto;
+  margin-top: 1rem;
+  background: #27187e
+}
+
+.emailcontact {
+  overflow: hidden;
+  background-color: #333;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.emailcontact a {
+  float: left;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+
+</style>
+
+
+<body>
+
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+  <a href="/index.html">About Me</a>
+  <a href="/awards.html">Awards</a>
+  <a href="/coolstuff.html">interesting things</a>
+
+</div>
+
+
+
+<div class="navbar">
+  <a class="openbtn" onclick="openNav()">&#9776; About Me</a>
+  <a style="color: #3b5998;" href="https://www.linkedin.com/in/nickolas-diaz-937222242/" role="button"><i class="fa fa-linkedin"></i></a>
+  <a style="color: #3b5998;" href="https://github.com/NickolasDDiaz" role="button"><i class="fa fa-github"></i></a>
+
+</div>
+
+<p class="write"> I am aspiring to be  penatration tester. Right now I am currently studying on Hackthebox and Tryhackme. I have been learning about penatration testing since Febuary 2022 and which is <var id="learntime"> </var> months from today. This website contains many of my accomplishments, certificates and more. </p>
+<div class="write">
+<button id="display" onclick="geek()" >  Get Geek Quotes  </button>
+<left  class="display" ></left> 
+</div>
+<center> <script src="https://tryhackme.com/badge/1110344"></script> </center>
+
+<div class="emailcontact">
+  <a>Contact Me at x@gmail.com</a>
+</div>
+
+
+
+
+
+
+
+<script src="https://code.jquery.com/jquery-1.6.4.js"></script>
+<script>
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+  document.body.style.backgroundColor = "white";
+}
+function geek() {
+  $.getJSON('https://geek-jokes.sameerkumar.website/api?format=json', function(data){
+    var display = `Random Geek Quotes: ${data.joke}<br>`
+    $(".display").html(display);
+  });
+  }
+const d = new Date();
+document.getElementById("learntime").innerHTML = d.getMonth() -1 + 12 * (d.getFullYear()-2022);
+</script>
+
+
+
+</body>
+</html> 
