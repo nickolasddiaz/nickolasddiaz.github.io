@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Find The Best Doctor.</title>
+  <style>
+    /* ---------------------------
+       Theme tokens (Accent: #0076A9)
+       Default: bright white
+    --------------------------- */
+    :root{
+      --accent:#0076A9;
+
+      /* LIGHT (default) */
+      --bg:#ffffff;
+      --panel:rgba(0,0,0,0.02);
+      --panel-2:rgba(0,0,0,0.03);
+      --border:rgba(0,0,0,0.10);
+      --text:rgba(0,0,0,0.88);
+      --muted:rgba(0,0,0,0.55);
+      --placeholder:rgba(0,0,0,0.40);
+      --chip:rgba(0,0,0,0.05);
+      --chip-hover:rgba(0,0,0,0.08);
+      --shadow:0 18px 55px rgba(0,0,0,0.10);
+
+      --focus:rgba(0,118,169,0.22);
+      --send-bg:rgba(0,118,169,0.10);
+      --send-hover:rgba(0,118,169,0.16);
+      --send-icon:var(--accent);
+    }
+
+    html[data-theme="dark"]{
+      --bg:#0b0f14;
+      --panel:rgba(255,255,255,0.06);
+      --panel-2:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.10);
+      --text:rgba(255,255,255,0.92);
+      --muted:rgba(255,255,255,0.62);
+      --placeholder:rgba(255,255,255,0.45);
+      --chip:rgba(255,255,255,0.08);
+      --chip-hover:rgba(255,255,255,0.12);
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+
+      --focus:rgba(0,118,169,0.45);
+      --send-bg:rgba(0,118,169,0.18);
+      --send-hover:rgba(0,118,169,0.26);
+      --send-icon:rgba(255,255,255,0.92);
+    }
+
+    /* ---------------------------
+       Base layout
+    --------------------------- */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      overflow-x:hidden;
+    }
+
+    /* Subtle background glow */
+    .bg-glow{
+      position:fixed;
+      inset:-20%;
+      pointer-events:none;
+      filter:blur(12px);
+      opacity:0.28; /* lighter */
+      background:
+        radial-gradient(650px 420px at 18% 18%, rgba(0,118,169,0.09), transparent 62%),
+        radial-gradient(780px 520px at 85% 26%, rgba(0,118,169,0.07), transparent 64%),
+        radial-gradient(740px 640px at 52% 88%, rgba(0,118,169,0.05), transparent 64%);
+    }
+    html[data-theme="dark"] .bg-glow{
+      opacity:0.95;
+      background:
+        radial-gradient(650px 420px at 18% 18%, rgba(0,118,169,0.18), transparent 60%),
+        radial-gradient(780px 520px at 85% 26%, rgba(0,118,169,0.12), transparent 62%),
+        radial-gradient(740px 640px at 52% 88%, rgba(0,118,169,0.10), transparent 62%);
+    }
+
+    .shell{
+      width:min(980px, 92vw);
+      padding:34px 0 46px;
+      position:relative;
+      z-index:1;
+      display:grid;
+      place-items:center;
+    }
+
+    /* Toggle (top right) */
+    .topbar{
+      position:absolute;
+      top:18px;
+      right:0;
+      width:100%;
+      display:flex;
+      justify-content:flex-end;
+    }
+    .toggle{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      border-radius:999px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      user-select:none;
+    }
+    .toggle .label{
+      font-size:14px;
+      color:var(--muted);
+      letter-spacing:0.2px;
+      white-space:nowrap;
+    }
+    .switch{
+      width:50px;
+      height:26px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--panel-2);
+      position:relative;
+      cursor:pointer;
+      outline:none;
+    }
+    .switch:focus-visible{ box-shadow:0 0 0 3px var(--focus); }
+    .knob{
+      position:absolute;
+      top:50%;
+      left:4px;
+      width:18px;
+      height:18px;
+      border-radius:999px;
+      transform:translateY(-50%);
+      background:var(--accent);
+      box-shadow: 0 6px 16px rgba(0,118,169,0.18);
+      transition:left 180ms ease;
+    }
+    .switch[aria-checked="true"] .knob{ left:28px; }
+
+    /* Center content */
+    .center{
+      width:100%;
+      display:grid;
+      place-items:center;
+      padding-top:64px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 4vw, 52px);
+      letter-spacing:-0.05em;
+      line-height:1.05;
+      text-align:center;
+      font-weight:750;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      text-align:center;
+      font-size:16px;
+      line-height:1.4;
+      max-width: 60ch;
+    }
+
+    /* ---------------------------
+       Smaller / cleaner composer
+    --------------------------- */
+    .composer{
+      width:min(860px, 100%);
+      border:1px solid rgba(0,0,0,0.10);
+      background:rgba(0,0,0,0.015);
+      border-radius:16px;
+      box-shadow: 0 16px 46px rgba(0,0,0,0.08);
+      overflow:hidden;
+    }
+    html[data-theme="dark"] .composer{
+      border-color: var(--border);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .composer-inner{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      padding:14px 14px 12px;  /* smaller */
+      align-items:center;
+    }
+
+    textarea{
+      width:100%;
+      resize:none;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:16px;          /* smaller */
+      line-height:1.35;
+      padding:10px 10px;       /* smaller */
+      border-radius:12px;
+      min-height:42px;         /* smaller */
+      max-height:200px;
+    }
+    textarea::placeholder{ color:var(--placeholder); }
+
+    textarea:focus{
+      box-shadow:0 0 0 3px var(--focus);
+      background: rgba(0,0,0,0.01);
+    }
+    html[data-theme="dark"] textarea:focus{
+      background: rgba(255,255,255,0.02);
+    }
+
+    .send{
+      height:42px;
+      width:42px;              /* smaller */
+      border-radius:12px;
+      border:1px solid rgba(0,118,169,0.22);
+      background: var(--send-bg);
+      color: var(--send-icon);
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+      transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+      box-shadow: 0 8px 18px rgba(0,118,169,0.10);
+    }
+    .send:hover{ background: var(--send-hover); box-shadow: 0 10px 22px rgba(0,118,169,0.14); }
+    .send:active{ transform: translateY(1px); }
+    .send[disabled]{ opacity:0.45; cursor:not-allowed; box-shadow:none; }
+
+    .countbar{
+      border-top:1px solid rgba(0,0,0,0.08);
+      padding:10px 0;          /* smaller */
+      display:grid;
+      place-items:center;
+      background: rgba(0,0,0,0.005);
+    }
+    html[data-theme="dark"] .countbar{
+      border-top:1px solid var(--border);
+      background: transparent;
+    }
+    .count{
+      color:var(--muted);
+      font-size:13px;          /* smaller */
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------------------------
+       Smaller / cleaner quick chips
+    --------------------------- */
+    .quick{
+      width:min(860px, 100%);
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+      place-items:center;
+      text-align:center;
+    }
+    .quick-title{
+      color:var(--muted);
+      font-size:14px;          /* smaller */
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;                /* tighter */
+      justify-content:center;
+    }
+    .chip{
+      border:1px solid rgba(0,0,0,0.10);
+      background: rgba(0,0,0,0.04);
+      color:var(--text);
+      padding:10px 14px;       /* smaller */
+      border-radius:999px;
+      cursor:pointer;
+      font-size:14px;          /* smaller */
+      transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+      user-select:none;
+      max-width: min(100%, 380px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="dark"] .chip{
+      border-color: var(--border);
+      background: var(--chip);
+    }
+    .chip:hover{
+      background: rgba(0,0,0,0.06);
+      border-color: rgba(0,118,169,0.22);
+    }
+    html[data-theme="dark"] .chip:hover{
+      background: var(--chip-hover);
+      border-color: rgba(0,118,169,0.30);
+    }
+    .chip:active{ transform: translateY(1px); }
+
+    @media (max-width: 640px){
+      .composer-inner{ grid-template-columns: 1fr; }
+      .send{ width:100%; }
+      .chip{ max-width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="topbar">
+      <div class="toggle" role="group" aria-label="Theme toggle">
+        <span class="label" id="themeLabel">Light</span>
+        <button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Toggle light/dark">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <section class="center">
+      <h1>Find The Best Doctor.</h1>
+      <p class="sub">Ask a question below. Pick a quick question to auto-fill the box.</p>
+
+      <form class="composer" id="chatForm" autocomplete="off">
+        <div class="composer-inner">
+          <textarea
+            id="message"
+            placeholder="Send a message..."
+            rows="1"
+            maxlength="2000"
+            aria-label="Message"
+          ></textarea>
+
+          <button id="sendBtn" class="send" type="submit" disabled aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 10l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="countbar">
+          <div class="count"><span id="charCount">0</span>/2000</div>
+        </div>
+      </form>
+
+      <div class="quick" aria-label="Quick questions">
+        <div class="quick-title">Quick questions</div>
+        <div class="chips" id="chips">
+          <div class="chip" title="I need a surgeon for appendicitis">I need a surgeon for appendicitis</div>
+          <div class="chip" title="Who should i see for an hernia repair?">Who should i see for an hernia repair?</div>
+          <div class="chip" title="Colonoscopy near Auburndale">Colonoscopy near Auburndale</div>
+          <div class="chip" title="Find a male doctor who can help with Hepatitis.">Find a male doctor who can help with Hepatitis.</div>
+          <div class="chip" title="I have gallstones and i want a Spanish speaking doctor.">I have gallstones and i want a Spanish speaking doctor.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Theme toggle (default: light; aria-checked=true means DARK)
+    const root = document.documentElement;
+    const themeSwitch = document.getElementById("themeSwitch");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeSwitch.setAttribute("aria-checked", String(isDark));
+      themeLabel.textContent = isDark ? "Dark" : "Light";
+      localStorage.setItem("theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+    else applyTheme("light");
+
+    themeSwitch.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+
+    // Composer behavior
+    const textarea = document.getElementById("message");
+    const sendBtn = document.getElementById("sendBtn");
+    const charCount = document.getElementById("charCount");
+    const form = document.getElementById("chatForm");
+
+    function autoResize() {
+      textarea.style.height = "0px";
+      textarea.style.height = Math.min(textarea.scrollHeight, 200) + "px";
+    }
+
+    function updateUI() {
+      sendBtn.disabled = textarea.value.trim().length === 0;
+      charCount.textContent = String(textarea.value.length);
+      autoResize();
+    }
+
+    textarea.addEventListener("input", updateUI);
+
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        if (!sendBtn.disabled) form.requestSubmit();
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = textarea.value.trim();
+      if (!msg) return;
+      alert("Sent: " + msg);
+      textarea.value = "";
+      updateUI();
+      textarea.focus();
+    });
+
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      textarea.value = chip.textContent;
+      updateUI();
+      textarea.focus();
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>

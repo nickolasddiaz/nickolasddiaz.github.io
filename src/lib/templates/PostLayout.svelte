@@ -37,6 +37,9 @@
 </header>
 <hr />
 
-<article class="prose max-w-none dark:prose-invert">
+<article
+  class="prose max-w-none overflow-x-auto dark:prose-invert prose-tr:even:bg-gray-50
+  dark:prose-tr:even:bg-slate-500 prose-th:bg-gray-100 dark:prose-th:bg-slate-600"
+>
   {@render children()}
 </article>

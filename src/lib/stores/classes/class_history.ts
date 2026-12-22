@@ -19,7 +19,8 @@ export const class_history: Record<string, Record<string, string>> = {
     'Calc 3: Analytic Geom': '',
     'Applied Deep Learning': '',
     'Differential Equations': '',
-    'Computer Vision': ''
+    'Computer Vision': '',
+    'Agile Dev. w/AI Coding Agents': ''
   },
   'Florida Polytechnic University - Fall 2026': {
     'American History Since 1877': 'Fall-2026-AMH-2020-0-American-History-Since-1877',

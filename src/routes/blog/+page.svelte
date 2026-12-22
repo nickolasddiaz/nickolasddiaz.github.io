@@ -8,9 +8,9 @@
 <hr />
 
 <div class="grid grid-cols-1 gap-4">
-  {#each data.posts as post (data.posts)}
+  {#each data.posts as post}
     <a
-      href={resolve('/blog/' + post.slug)}
+      href={resolve(('/blog/' + post.slug) as any)}
       class="m-0 rounded-xl border border-primary-320 bg-white p-0 text-center text-gray-700 no-underline transition-colors hover:bg-primary-320/10 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-primary-320/20"
     >
       <div class="inline text-3xl font-medium">{post.title}</div>

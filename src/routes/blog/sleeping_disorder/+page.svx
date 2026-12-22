@@ -11,30 +11,31 @@ tags:
   - Disorder
 ---
 
-## What is Idiopathic hypersomnia
+## What is Idiopathic hypersomnia?
 
 Idiopathic hypersomnia is a chronic neurological sleep disorder that causes severe daytime sleepiness and a strong need to sleep,
-even after a full or unusually long night of rest. The "Idiopathic" means the cause is unknown and there is no explaination of why is occurs.
+even after a full or unusually long night of rest. "Idiopathic" means the cause is unknown and there is no explanation of why it occurs.
 
 ## My Symptoms
 
-It causes me to sleep around 12 hours a day but it can varry from 11 to 13 hours a day on some unknown occasions. I had it for around 3 years
-starting around January 1st 2024 and ongoing. I have to get the whole 12 hours of sleep, even skiping out even 30 minutes of sleep will cause me to be unproductive
-the entire day, sometimes even with the full amount of sleep I still feel tired throughout the day. I almost never wake up in the middle of my sleeps, I sleep the entire night uninterrupted.
-Loosing 4 hours everyday is extremely tough on me, it really squeezes my time, forcing me to work all the time, including every single weekend to catch up to my work.
-I tend not to hide my disorder among my peers as it often causes a reduction of empathy on me which I prefer to avoid. There is no changes that I can remember that
-changed between the time before and after the sleeping disorder occured. This is as much information I could give as any tests were inconclusive.
-I was at a situation where I was expecting the doctors to give me more information about it and they were wanting me to give more information.
-The area of medicine is not well defined enough sleeping disorders like this especially since the brain is the most complex orgain in the human body.
+It makes me sleep around 12 hours a day, but it can vary from 11 to 13 hours on unkown occasions. I have had it for around 3 years.
+Starting around January 1st, 2024, and ongoing. I have to get the whole 12 hours of sleep; even skipping out on even 30 minutes of sleep will cause me to be unproductive.
+The entire day: sometimes even with the full amount of sleep, I still feel tired throughout the day. I almost never wake up in the middle of my sleep; I sleep the entire night uninterrupted.
+Losing 4 hours every day is extremely tough on me; it really squeezes my time, forcing me to work all the time, including every single weekend, to catch up on my work.
+I tend not to hide my disorder among my peers as it often causes a reduction of empathy toward me, which I prefer to avoid.
+can't recall any major changes around the time the sleeping disorder occurred.
+This is as much information as I could give, as any tests were inconclusive.
+I was in a situation where I was expecting the doctors to give me more information about it, and they wanted me to give more information.
+The area of medicine is not well defined enough for sleep disorders like this, especially since the brain is the most complex organ in the human body.
 
 I had several tests done to try to rule out several causes/disorders that can happen.
-I have taken a blood test, a at home sleep test and a brain scan with and without contrast with a MRI machine.
+I have taken a blood test, an at-home sleep test and a brain scan with and without contrast with a MRI machine.
 I tried to get a sleep study but failed to do so as the insurance denied it.
 I have listed the tests I took, shown below.
 
 ## Blood Test
 
-Here is the [Blood Test PDF](</sleep_disorder/lab results 064ebf82-7558-409f-9749-93cd62c18f6d.pdf>). Everything below is a formated table of it.
+Here is the [Blood Test PDF](</blog/sleeping_disorder/lab results 064ebf82-7558-409f-9749-93cd62c18f6d.pdf>). Everything below is a formatted table of it.
 
 **CBC With Differential/Platelet**
 
@@ -145,7 +146,7 @@ Here is the [Blood Test PDF](</sleep_disorder/lab results 064ebf82-7558-409f-974
 
 ## At Home Sleep Test
 
-Here is the [At Home Sleep Test PDF](</sleep_disorder/sleepStudy.pdf>). Everything below is a formated table of it.
+Here is the [At Home Sleep Test PDF](</blog/sleeping_disorder/sleepStudy.pdf>). Everything below is a formatted table of it.
 
 **Physician's Clinical Interpretation Impression:**
 No significant sleep apnea during the recorded time. There are occasional respiratory events; however, the frequency
@@ -179,15 +180,15 @@ does not rise to the level generally felt to be clinically significant.
 
 **Oxygen Saturation**
 
-![Alt text](</sleep_disorder/Oxygen Saturation.webp>)
+![Alt text](</blog/sleeping_disorder/Oxygen Saturation.webp>)
 
 **Heart Rate**
 
-![Alt text](</sleep_disorder/Heart Rate.webp>)
+![Alt text](</blog/sleeping_disorder/Heart Rate.webp>)
 
 **Sleep**
 
-![Alt text](</sleep_disorder/Sleep.webp>)
+![Alt text](</blog/sleeping_disorder/Sleep.webp>)
 
 |           | **Duration** | **Percent** |
 | --------- | ------------ | ----------- |
@@ -208,6 +209,6 @@ does not rise to the level generally felt to be clinically significant.
 
 ## Brain Scan with and without Contrast with a MRI machine
 
-Here is the zip [MRI Brain Scan](</sleep_disorder/MR BRAIN WITHOUT AND WITH CONTRAST(70553).zip>).
-Download the zip and you can view in in a IMAIOS DICOM Viewer like [this](https://www.imaios.com/en/imaios-dicom-viewer)
+Here is the zip [MRI Brain Scan](</blog/sleeping_disorder/MR BRAIN WITHOUT AND WITH CONTRAST(70553).zip>).
+Download the zip and you can view it in an IMAIOS DICOM Viewer like [this](https://www.imaios.com/en/imaios-dicom-viewer)
 It contains hundreds of images.

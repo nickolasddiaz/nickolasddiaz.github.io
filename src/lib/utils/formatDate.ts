@@ -11,14 +11,14 @@ const year_month__day_formatter = new Intl.DateTimeFormat('en-US', {
   day: 'numeric'
 });
 
-export function year_month__day_formatDate(date: Temporal.PlainDate): string {
+export function year_month__day_formatDate(date: Date): string {
   return year_month__day_formatter.format(date);
 }
 
-export function year_day_formatDate(date: Temporal.PlainDate): string {
+export function year_day_formatDate(date: Date): string {
   return year_day_formatter.format(date);
 }
 
-export function year_month_formatDate(date: Temporal.PlainDate): string {
+export function year_month_formatDate(date: Date): string {
   return year_month_formatter.format(date);
 }

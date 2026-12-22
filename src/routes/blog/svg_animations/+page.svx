@@ -1,0 +1,299 @@
+---
+title: SVG Animations
+date: 2026-12-21
+description: How to create cool SVG animations using CSS/JS.
+tags:
+  - SVG
+  - Animations
+  - CSS
+  - JS
+---
+
+<script>
+  import CodePreview from '#lib/components/CodePreview.svelte';
+  import CodeBlock from '#lib/components/CodeBlock.svelte';
+</script>
+
+## Introduction: What are SVGs
+
+SVG stands for Scalable Vector Graphics; its file extension is “.svg” and is defined in XML format. SVG
+graphics are scalable, and do not lose any quality if they are zoomed or resized. It is often used in web
+development. Many programs like Adobe Illustrator, Inkscape, Affinity
+Designer and CorelDRAW use it as their base file format, primary editing format, or core toolkit.
+
+## SVG Elements/format
+
+SVGs allow elements to be created using XML in order to define shapes.
+They have opening/closing tags like `<circle> </circle>`, and it can have key-value attributes like so `<circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />`.
+
+**Common elements**:
+
+- **Rectangles**: `<rect width="200" height="100" x="10" y="10" rx="20" ry="20" />`
+  The width and height specify the dimensions, while x and y specify the coordinates, and rx/ry is the radius of the rounded corners.
+- **Circles**: `<circle r="45" cx="50" cy="50" />`
+  Where r is the radius, and the x and cy specify the circle's coordinates.
+- **Paths**: `<path d="M150 10 L75 200 L225 200 Z" />`
+  where d is the set of commands defining the path.
+  - M = moveto (move from one point to another point), taking in 2 numbers x and y.
+  - L = lineto (create a line), taking in 2 numbers x and y.
+  - Z = closepath (close the path), it does not take any parameters.
+
+**Common attributes**:
+
+- Fill: sets the color of the inside of an element
+- Stroke: sets the color of the line drawn around an element
+- stroke-width: sets the width of the line around an element
+
+**Format**
+The root element must be a SVG element like:
+
+<CodeBlock code='
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+</svg>' 
+lang="html" />
+
+## How the 3d Rotating Hamburg SVG was created
+
+The SVG was used for the element structure, CSS animates the elements, and JavaScript activates the animation. Here is the demo.
+
+### [3d Rotating Hamburg SVG](https://codepen.io/editor/nickolasddiaz/pen/019ce499-f045-7182-927b-ffe8ca325704)&#x1F517;
+
+<CodePreview
+  title="3d Rotating Hamburg SVG"
+  code={[
+    ['Preview', '/blog/hamburg/index.html', ''],
+    ['SVG', '/blog/hamburg/retro_line.svg', 'html'],
+    ['HTML', '/blog/hamburg/index.html', 'html'],
+    ['JS', '/blog/hamburg/script.js', 'js']
+  ]}
+/>
+
+## Explaination: 3d Rotating Hamburg SVG
+
+First the path was created using Inkscape (fiddling with a large amount of numbers is unmanageable).
+It was copied it four times using the `<g>` or group element, translating it in the y-axis 150 for each line.
+
+<CodeBlock code='
+<path id="hamburger-line" d="M132.59,97.08v-31.24s131.59,0,131.59,0v32.42s131.59,0,131.59,0v-32.42s131.59,0,131.59,0v31.24s131.59,0,131.59,0V31.89s-131.59,0-131.59,0V1s-131.59,0-131.59,0v32.42s-131.59,0-131.59,0V1s-131.59,0-131.59,0v35.48H1s0,60.6,0,60.6h131.59Z" />
+
+<g transform="translate(0, 0)">
+  <use id="line_1" href="#hamburger-line" />
+</g>
+<g transform="translate(0, 150)">
+  <use id="line_2" href="#hamburger-line" />
+</g>
+<g transform="translate(0, 300)">
+  <use id="line_3" href="#hamburger-line" />
+</g>
+<g transform="translate(0, 450)">
+  <use id="line_4" href="#hamburger-line" />
+</g>'
+lang="html" />
+
+Next CSS was used to dictate a final translation and rotation.
+Each line was translated in pixels, and rotated in the XYZ.
+
+<CodeBlock code={`
+:root.active #line_1,
+svg.active #line_1 {
+    transform: translateY(250px) rotate(-45deg) rotateY(-180deg) rotateZ(360deg);
+}
+
+:root.active #line_2,
+svg.active #line_2 {
+    transform: translateY(100px) rotate(45deg) rotateY(-180deg) rotateZ(180deg);
+}
+
+:root.active #line_3,
+svg.active #line_3 {
+    transform: translateY(-50px) rotate(-45deg) rotateY(180deg) rotateZ(180deg);
+}
+
+:root.active #line_4,
+svg.active #line_4 {
+    transform: translateY(-200px) rotate(45deg) rotateY(180deg) rotateZ(360deg);
+}`}
+lang="css" />
+
+Additional styling was used, including a fill and stroke color.
+A filter creates a neon glow effect by blurring a graphic and layering the sharp original directly on top of the blurred halo.
+The transition animates an element's transform properties (rotate, and translate) over 1.5 seconds to create an ease-in-out movement.
+
+<CodeBlock code={`
+<filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+  <feMerge>
+    <feMergeNode in="coloredBlur" />
+    <feMergeNode in="SourceGraphic" />
+  </feMerge>
+</filter>
+use {
+    transform-box: fill-box;
+    transform-origin: center center;
+    fill: hsl(183, 100%, 50%);
+    stroke: hsl(183, 100%, 50%);
+    stroke-width: 8;
+    stroke-linecap: round;
+    filter: url(#neon-glow);
+    transition: transform 1.5s cubic-bezier(0.4, 0.6, 0.6, 0.4);
+}`}
+lang="css" />
+
+Lastly Javascript was used as the finishing touch.
+The JavaScript dynamically fetches the SVG file, parses it, and appends it to an element called 'sidebarToggle'.
+The `getResourceAsString` approach is the simplest way of doing it.
+Having the SVG inline with the HTML is not ideal because it will bloat the HTML.
+Embedding it with a `<object>` is even less ideal, as extra Javascript is needed to access the SVG within the `<object>`,
+Accessing the SVG inside an `<object>` element can prove to be quite buggy, there were two separate bugs, relating specifically to Chrome and Firefox
+which required even more code as a workaround, found [here](https://github.com/flpolycyber/flpolycyber.github.io/blob/706a496afa34966aaef5bbec28674ea4ee1b6e16/JS/sidebar.js).
+
+
+
+After the SVG is parsed and inserted into the DOM, an event listener,
+on click toggles the active class in the SVG,
+If the SVG already has the class, it removes it; otherwise, it adds the class.
+
+
+<CodeBlock code={`
+async function getResourceAsString(url) {
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(\`HTTP error! status: \${response.status}\`);
+	}
+	return await response.text();
+}
+
+
+getResourceAsString('./retro_line.svg').
+then(svgString => {
+	const toggle = document.getElementById('sidebarToggle');
+
+	const parser = new DOMParser();
+	const doc = parser.parseFromString(svgString, 'image/svg+xml');
+	const svgElement = doc.documentElement;
+	toggle.appendChild(svgElement);
+
+	toggle.addEventListener('click', () => {
+		svgElement.classList.toggle('active');
+	});
+});`}
+lang="js" />
+
+## How the SVG Circle Overlay was created
+
+A similar technique was used to create the animation. Here is the demo.
+
+
+### [SVG Circle Overlay](https://codepen.io/editor/nickolasddiaz/pen/019ce4a4-4cb5-75ae-a91f-beba44c0a934)&#x1F517;
+
+<CodePreview
+  title="SVG Circle Overlay"
+  code={[
+    ['Preview', '/blog/circle/index.html', ''],
+    ['SVG', '/blog/circle/logo-example.svg', 'html'],
+    ['HTML', '/blog/circle/index.html', 'html'],
+    ['JS', '/blog/circle/script.js', 'js']
+  ]}
+/>
+
+## Explaination: SVG Circle Overlay
+
+A mask element was used to show the circle overlay when hovering. 
+An SVG `<mask>` controls which parts of an element are visible by using brightness or 
+alpha values—white shows the element, black hides it, and grays create semi-transparent fades.
+In this case a circle with radius 110 was white, and a black rectangle covered the entire canvas.
+The areas with black show the icon while the white shows the SVG overlay and the circle will move
+depending on the hovering mouse is. 
+It creates the illusion that there is something underneath the logo.
+
+<CodeBlock code={`
+<mask id="circleMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
+  <rect x="0" y="0" width="320" height="320" fill="black" />
+  <circle id="circleclip" fill="white" cx="8000" cy="8000" r="110"></circle>
+</mask>
+
+<style type="text/css">
+  .st0 {
+    fill: url(#cyberGradient);
+  }
+</style>
+
+<g>
+  <!-- SVG icon here -->
+</g>
+
+<g mask="url(#circleMask)">
+  <rect x="0" y="0" width="320" height="320" fill="hsl(160, 100%, 75%)" />
+	<!-- SVG overlay here -->
+</g>
+`}
+lang="html" />
+
+There is also an animated neon green-to-cyan linear gradient on the logo.
+It transitions from a bright mint green (hsl(140, 99%, 76%)) to a vibrant cyan (hsl(180, 100%, 50%)).
+The linear gradient direction, starts at a diagonal (x1="0%" y1="100%" to x2="30%" y2="0%").
+It smoothly sweep back and forth, shifting x1 between 0% and 100%, and stretches x2 from 10% out to 300% over a 3-second infinite loop.
+
+<CodeBlock code={`
+<linearGradient id="cyberGradient" x1="0%" y1="100%" x2="30%" y2="0%">
+  <stop offset="0%" stop-color="hsl(140, 99%, 76%)" />
+  <stop offset="100%" stop-color="hsl(180, 100%, 50%)" />
+  <animate attributeName="x1" values="0%;100%;0%" dur="3s" repeatCount="indefinite" />
+  <animate attributeName="x2" values="10%;300%;10%" dur="3s" repeatCount="indefinite" />
+</linearGradient>
+`}
+lang="html" />
+
+On the Javascript side, similar to the previous example it fetches the SVG, parses it and appends it to the parent element.
+The goal of this animation is to move the circle to be where the mouse is hovering.
+A mouse move event listener was attached to the SVG, which triggers a requestAnimationFrame calling updatePosition,
+which calculates the coordinates from the mouse and translates them to the SVG's coordinate system and updates the circle's postion.
+A mouseleave event listener is used when the mouse leaves the SVG as an extra move out of it's box, to prevent the circle from remaining visible.
+
+<CodeBlock code={`
+getResourceAsString('./logo.svg').
+then(svgString => {
+	const sidebar_logo_parent = document.getElementById('sidebar_logo');
+	const parser = new DOMParser();
+	const doc = parser.parseFromString(svgString, 'image/svg+xml');
+	const svgElement = doc.documentElement;
+	sidebar_logo_parent.appendChild(svgElement);
+
+	const clipCircle = svgElement.getElementById('circleclip');
+	let ticket;
+	let mouseX = 0;
+	let mouseY = 0;
+
+	const updatePosition = () => {
+		const rect = sidebar_logo_parent.getBoundingClientRect();
+		const viewBox = svgElement.viewBox.baseVal;
+
+		const scaleX = viewBox.width / rect.width;
+		const scaleY = viewBox.height / rect.height;
+
+		const x = (mouseX - rect.left) * scaleX;
+		const y = (mouseY - rect.top) * scaleY;
+
+		clipCircle.setAttribute('cx', x);
+		clipCircle.setAttribute('cy', y);
+
+		ticket = null;
+	};
+
+	svgElement.addEventListener('mousemove', (e) => {
+		mouseX = e.clientX;
+		mouseY = e.clientY;
+
+		if (!ticket) {
+			ticket = requestAnimationFrame(updatePosition);
+		}
+	});
+
+	svgElement.addEventListener('mouseleave', () => {
+		clipCircle.setAttribute('cx', 8000);
+		clipCircle.setAttribute('cy', 8000);
+	});
+});
+`}
+lang="js" />

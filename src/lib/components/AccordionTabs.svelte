@@ -9,7 +9,7 @@
   }
   let { data }: Props = $props();
 
-  function getextention(str: string) {
+  function getextention(str: string): string {
     if (str.endsWith('Makefile')) return 'make';
     let exten = str.split('.').pop();
     switch (exten) {
@@ -26,7 +26,7 @@
       case 'vert':
         return 'glsl';
       default:
-        return exten;
+        return exten ?? 'txt';
     }
   }
 </script>

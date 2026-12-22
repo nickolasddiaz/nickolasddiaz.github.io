@@ -1,0 +1,22 @@
+<div class="center">
+  <div id="sidebarToggle" aria label="Toggle sidebar"></div>
+</div>
+<script type="module" src="script.js"></script>
+<style>
+  .center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #sidebarToggle {
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+    width: 40%;
+
+    > svg {
+      background: transparent;
+      pointer-events: none;
+    }
+  }
+</style>
