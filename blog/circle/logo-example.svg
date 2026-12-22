@@ -1,0 +1,26 @@
+<svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 320 320" width="320" height="320" style="enable-background:new 0 0 320 320;" xml:space="preserve">
+  <defs>
+    <linearGradient id="cyberGradient" x1="0%" y1="100%" x2="30%" y2="0%">
+      <stop offset="0%" stop-color="hsl(140, 99%, 76%)" />
+      <stop offset="100%" stop-color="hsl(180, 100%, 50%)" />
+      <animate attributeName="x1" values="0%;100%;0%" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="10%;300%;10%" dur="3s" repeatCount="indefinite" />
+    </linearGradient>
+    <mask id="circleMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
+      <rect x="0" y="0" width="320" height="320" fill="black" />
+      <circle id="circleclip" fill="white" cx="8000" cy="8000" r="110"></circle>
+    </mask>
+  </defs>
+  <style type="text/css">
+    .st0 {
+      fill: url(#cyberGradient);
+    }
+  </style>
+  <g>
+    <!-- SVG icon here -->
+  </g>
+  <g mask="url(#circleMask)">
+    <rect x="0" y="0" width="320" height="320" fill="hsl(160, 100%, 75%)" />
+	<!-- SVG overlay here -->
+  </g>
+</svg>
