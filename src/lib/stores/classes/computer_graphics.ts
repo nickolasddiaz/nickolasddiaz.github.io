@@ -355,5 +355,205 @@ export default [
         isCode: false
       }
     ]
+  },
+  {
+    header: 'Game Design 1 Create Your Own Art Assets!',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Create Art Assets_Godot.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/Create%20Art%20Assets_Godot/Video.mp4',
+        isCode: false
+      },
+      {
+        tab_name: 'Zombie',
+        resource: 'https://sketchfab.com/models/79fb1504d1ab4e0a92d6f7ed364a1727/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Golem',
+        resource: 'https://sketchfab.com/models/0c1e8197301740199ee420c45ecc065e/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Pig',
+        resource: 'https://sketchfab.com/models/1a8dd542e8084d02957a62bb6a99a48c/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Blowing Ball',
+        resource: 'https://sketchfab.com/models/e26c49d010bd4555acd6fb61e3d95866/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Tent',
+        resource: 'https://sketchfab.com/models/2fcda79a21a546e49853a679c66719c3/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Tree',
+        resource: 'https://sketchfab.com/models/5b72f29d31aa4458afb620e8f80306ad/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Chest',
+        resource: 'https://sketchfab.com/models/3dcf834e66754b4fa63e593048ad4058/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Banana',
+        resource: 'https://sketchfab.com/models/0dd5453c0a5b40b8bdf02a10860d3d8e/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Arrow',
+        resource: 'https://sketchfab.com/models/2419ca85c9294ccbb2583929c26edd57/embed',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Simple 3D World',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Simple 3D World.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Report',
+        resource: '/game_design_1/Simple 3D World Report.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/Simple%203D%20World/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Pachinko (Plinko)',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Pachinko.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/Pachinko/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Character Controllers',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Character Controllers.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video 1',
+        resource: 'https://archive.org/download/game-design-1-work/Character%20Controllers/Video.mp4',
+        isCode: false
+      },
+      {
+        tab_name: 'Video 2',
+        resource: 'https://archive.org/download/game-design-1-work/Character%20Controllers/Video2.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Navigation and Path Following',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Navigation and Path Following.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/Navigation%20and%20Path%20Following/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Animations',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/Animations.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/Animations/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 UI Assignment',
+    tab_list: [
+      {
+        tab_name: 'Assignment',
+        resource: '/game_design_1/UI Assignment.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/UI%20Assignment/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Design Notebook - Board Game',
+    tab_list: [
+      {
+        tab_name: 'Notebook',
+        resource: '/game_design_1/Design Notebook - Board Game.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Report',
+        resource: '/game_design_1/Design Notebook Report.pdf',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 2D Shaders',
+    tab_list: [
+      {
+        tab_name: 'Video',
+        resource: 'https://archive.org/download/game-design-1-work/2d-shaders-start-project/Video.mp4',
+        isCode: false
+      }
+    ]
+  },
+  {
+    header: 'Game Design 1 Art Notebook and Assets',
+    tab_list: [
+      {
+        tab_name: 'Notebook and Assets',
+        resource: '/game_design_1/Art Notebook and Assets.pdf',
+        isCode: false
+      },
+      {
+        tab_name: 'Report',
+        resource: '/game_design_1/Report Art Notebook and Assets.pdf',
+        isCode: false
+      }
+    ]
   }
 ] as Accordiontype[];

@@ -210,6 +210,26 @@ export default [
         tab_name: 'Notes',
         resource: '/computer_animation/Notes.pdf',
         isCode: false
+      },
+      {
+        tab_name: 'Solaris From Florida Polytechnic University',
+        resource: 'https://sketchfab.com/models/ba0733fec5984ba795955786e4d1e493/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Hacker Character',
+        resource: 'https://sketchfab.com/models/853fed899b264716babb79919fd5fa0e/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'CRT Computer Model',
+        resource: 'https://sketchfab.com/models/f5431375e8b441d9b803982e81d7c495/embed',
+        isCode: false
+      },
+      {
+        tab_name: 'Rooftop Bullet Time Set',
+        resource: 'https://sketchfab.com/models/9ed064a76b794d70979377fd29b02d0e/embed',
+        isCode: false
       }
     ]
   },

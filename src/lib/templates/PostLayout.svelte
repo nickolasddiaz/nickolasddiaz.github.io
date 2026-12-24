@@ -18,7 +18,7 @@
 </svelte:head>
 
 <header>
-  <h1>
+  <h1 class="dark:text-white">
     {title}
   </h1>
   <time datetime={date} class="block text-sm text-gray-500 dark:text-gray-400">

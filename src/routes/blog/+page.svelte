@@ -4,7 +4,7 @@
   import { resolve } from '$app/paths';
 </script>
 
-<h1>Welcome to My Blog</h1>
+<h1 class="dark:text-white">Welcome to My Blog</h1>
 <hr />
 
 <div class="grid grid-cols-1 gap-4">
