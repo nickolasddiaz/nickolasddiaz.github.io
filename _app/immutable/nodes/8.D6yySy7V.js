@@ -1,0 +1,1 @@
+export{n as component}from"../chunks/C479ABKq.js";
