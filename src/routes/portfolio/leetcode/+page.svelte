@@ -1,23 +1,13 @@
 <script lang="ts">
   import data from '#lib/data/leetcode.json';
   // prettier-ignore
-  import { Tabs, TabItem, Dropdown, Modal, Search, Radio, Button, } from "flowbite-svelte";
+  import { Dropdown, Modal, Search, Radio, Button, } from "flowbite-svelte";
   // prettier-ignore
-  import { LaptopCodeOutline, NewspaperOutline, FilterOutline, } from "flowbite-svelte-icons";
-  import CodeBlock from '#lib/components/CodeBlock.svelte';
+  import { FilterOutline, } from "flowbite-svelte-icons";
   import { Document } from 'flexsearch';
-
-  type SubmissionData = {
-    html_content: string;
-    submissions: {
-      time: number;
-      language: string;
-      runtime: number;
-      memory: number;
-      accepted: boolean;
-      code_content: string;
-    }[];
-  };
+  import type { SubmissionData } from './[slug]/+page.js';
+  import CodLeetcode from '#lib/components/Leetcode.svelte';
+  import { resolve } from '$app/paths';
 
   let submissions: SubmissionData = $state({
     html_content: 'Awaiting code',
@@ -157,55 +147,35 @@
           {value.difficulty}
         </span>
       </li>
+      <a href={resolve(`/portfolio/leetcode/${key}` as any)} title={value.title}></a>
     </button>
   {/each}
 </ul>
 
 <Modal
-  title={`${identifier} - ${data[identifier as keyof typeof data]['title']} - ${data[identifier as keyof typeof data]['difficulty']}`}
   bind:open={defaultModal}
-  class="mx-auto block h-auto w-[90vw] max-w-none! border border-solid"
-  classes={{ body: 'p-0 flex-1 truncate' }}
+  class="m-0 p-0 h-screen  max-h-none w-screen max-w-none rounded-none border border-solid md:m-auto md:h-[90vh] md:w-[80vw] md:rounded-lg lg:w-[60vw]"
+  classes={{ body: 'p-0 flex-1 overflow-x-hidden' }}
+  size="none"
 >
-  {#if defaultModal}
-    <div class="flex h-full w-full flex-col">
-      <Tabs tabStyle="underline">
-        <TabItem open>
-          {#snippet titleSlot()}
-            <div class="flex items-center gap-2">
-              <NewspaperOutline size="md" />
-              Description
-            </div>
-          {/snippet}
-          <p class="text-gray-500 dark:text-gray-200">
-            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-            {@html submissions['html_content']}
-          </p>
-        </TabItem>
-        {#each submissions['submissions'] as item (item['code_content'])}
-          <TabItem>
-            {#snippet titleSlot()}
-              <div class="flex items-center gap-2">
-                <LaptopCodeOutline size="md" />
-                <span>{item['language']}</span>
-              </div>
-            {/snippet}
-
-            <div class="flex gap-4 px-4 pt-3 pb-2 text-sm text-gray-500 dark:text-gray-400">
-              <span>{new Date(item['time'] * 1000).toLocaleString()}</span>
-              <span>{item['runtime'] === -1 ? '' : item['runtime'] + 's'}</span>
-              <span>{item['memory'] === -1 ? '' : item['memory'] + 'MB'}</span>
-              <span class={item['accepted'] ? 'text-green-500' : 'text-red-500'}>
-                {item['accepted'] ? '✔ Accepted' : '✘ Rejected'}
-              </span>
-            </div>
-
-            <div class="h-full">
-              <CodeBlock code={item['code_content']} lang={item['language']}></CodeBlock>
-            </div>
-          </TabItem>
-        {/each}
-      </Tabs>
+  {#snippet header()}
+    <div class="flex items-center gap-3 ">
+    <a
+        href={`/portfolio/leetcode/${identifier}`}
+        class="rounded-md border-2 border-slate-300 bg-slate-200 p-1 dark:border-slate-500 dark:bg-slate-700 dark:text-white"
+        title="External Link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🔗
+      </a>
+      <h3 class="text-xl font-semibold text-gray-900 dark:text-white ">
+        {`${identifier} - ${data[identifier as keyof typeof data]['title']} - ${data[identifier as keyof typeof data]['difficulty']}`}
+      </h3>
+      
     </div>
+  {/snippet}
+  {#if defaultModal}
+    <CodLeetcode data={submissions}></CodLeetcode>
   {/if}
 </Modal>

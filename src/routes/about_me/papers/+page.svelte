@@ -6,6 +6,7 @@
   // prettier-ignore
   import { Button, Dropdown, Radio, Datepicker, Search, Modal, } from "flowbite-svelte";
   import { FilterOutline } from 'flowbite-svelte-icons';
+  import { resolve } from '$app/paths';
 
   let dateRange: { from: Date | undefined; to: Date | undefined } = $state({
     from: undefined,
@@ -50,24 +51,18 @@
     searchResults = sortPapers(searchResults, filter);
 
     return searchResults.filter((paper) => {
+      const paperDate = new Date(paper.date.getFullYear(), paper.date.getMonth(), paper.date.getDate());
+
       if (dateRange.from) {
-        const after = Temporal.PlainDate.from({
-          year: dateRange.from.getFullYear(),
-          month: dateRange.from.getMonth() + 1,
-          day: dateRange.from.getDate()
-        });
-        if (Temporal.PlainDate.compare(paper.date, after) <= 0) {
+        const after = new Date(dateRange.from.getFullYear(), dateRange.from.getMonth(), dateRange.from.getDate());
+        if (paperDate <= after) {
           return false;
         }
       }
 
       if (dateRange.to) {
-        const before = Temporal.PlainDate.from({
-          year: dateRange.to.getFullYear(),
-          month: dateRange.to.getMonth() + 1,
-          day: dateRange.to.getDate()
-        });
-        if (Temporal.PlainDate.compare(paper.date, before) >= 0) {
+        const before = new Date(dateRange.to.getFullYear(), dateRange.to.getMonth(), dateRange.to.getDate());
+        if (paperDate >= before) {
           return false;
         }
       }
@@ -151,6 +146,7 @@
         <div class="text-gray-300">
           Pages: {item.page_count}
         </div>
+        <a href={resolve(item.url as any)} title={item.title}></a>
       </div>
     </button>
   {:else}
@@ -159,11 +155,28 @@
 </div>
 
 <Modal
-  title={decodeURIComponent(selectedPdfUrl.split('/').at(-1)!)}
   bind:open={defaultModal}
-  class="mx-auto block h-auto w-[90vw] max-w-none! border border-solid"
-  classes={{ body: 'p-0 flex-1 overflow-hidden' }}
+  class="m-0 p-0 h-screen max-h-none w-screen max-w-none rounded-none border border-solid md:m-auto md:h-[90vh] md:w-[80vw] md:rounded-lg lg:w-[60vw]"
+  classes={{ body: 'p-0 flex-1 overflow-x-hidden' }}
+  size="none"
 >
+  {#snippet header()}
+    <div class="flex items-center gap-3 ">
+    <a
+        href={selectedPdfUrl}
+        class="rounded-md border-2 border-slate-300 bg-slate-200 p-1 dark:border-slate-500 dark:bg-slate-700 dark:text-white"
+        title="External Link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🔗
+      </a>
+      <h3 class="text-xl font-semibold text-gray-900 dark:text-white ">
+        {decodeURIComponent(selectedPdfUrl.split('/').at(-1)!)}
+      </h3>
+      
+    </div>
+  {/snippet}
   {#if selectedPdfUrl}
     <div class="flex h-full w-full flex-col">
       <iframe title="paper" src={selectedPdfUrl + '#zoom=FitW'} class="w-full flex-1 border-0"></iframe>

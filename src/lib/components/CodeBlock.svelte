@@ -19,13 +19,14 @@
   {:then html}
     <button
       type="button"
-      class="absolute top-2 right-2 z-1 rounded-md border-2 border-slate-300 bg-slate-200 p-1 dark:border-slate-500 dark:bg-slate-700"
+      class="absolute top-2 right-2 z-1 rounded-md border-2 border-slate-300 bg-slate-200 p-1 dark:border-slate-500 dark:bg-slate-700 dark:text-white"
       aria-label="Copy code"
       title="Copy code"
       onclick={copyCode}
     >
       {copied ? 'Copied!' : 'Copy'}
     </button>
+
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     {@html html}
   {:catch error}

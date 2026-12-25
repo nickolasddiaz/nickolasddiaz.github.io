@@ -9,7 +9,6 @@
     "rewriteRelativeImportExtensions": true,
     "allowJs": true,
     "checkJs": false,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedSideEffectImports": true,
     "noUncheckedIndexedAccess": true,

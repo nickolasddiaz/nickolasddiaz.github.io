@@ -17,7 +17,9 @@
   }
 </script>
 
-<ul class="m-0 flex list-none items-center justify-center space-x-4 border-b-8 border-primary-600 bg-primary-300 p-8">
+<ul
+  class="m-0 flex list-none items-center justify-center space-x-4 border-b-8 border-primary-600 bg-primary-300 p-8 select-none"
+>
   {#each Object.entries(NavPaths) as [index, data] (index)}
     <li class="inline-block p-2">
       {#if data.paths.length > 1}
@@ -67,4 +69,9 @@
   {/each}
 </ul>
 
+{#each Object.entries(NavPaths) as [index, data] (index)}
+  {#each data.paths as [name, href] (name)}
+    <a {href} title={name}></a>
+  {/each}
+{/each}
 <svelte:window on:click={onWindowClick} />

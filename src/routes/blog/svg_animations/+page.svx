@@ -59,7 +59,7 @@ The root element must be a SVG element like:
 
 The SVG was used for the element structure, CSS animates the elements, and JavaScript activates the animation. Here is the demo.
 
-### [3d Rotating Hamburg SVG](https://codepen.io/editor/nickolasddiaz/pen/019ce499-f045-7182-927b-ffe8ca325704)&#x1F517;
+### [3d Rotating Hamburg SVG  🔗](https://codepen.io/editor/nickolasddiaz/pen/019ce499-f045-7182-927b-ffe8ca325704)
 
 <CodePreview
   title="3d Rotating Hamburg SVG"
@@ -191,7 +191,7 @@ then(svgString => {
 
 A similar technique was used to create the animation. Here is the demo.
 
-### [SVG Circle Overlay](https://codepen.io/editor/nickolasddiaz/pen/019ce4a4-4cb5-75ae-a91f-beba44c0a934)&#x1F517;
+### [SVG Circle Overlay  🔗](https://codepen.io/editor/nickolasddiaz/pen/019ce4a4-4cb5-75ae-a91f-beba44c0a934)
 
 <CodePreview
   title="SVG Circle Overlay"

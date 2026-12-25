@@ -5,6 +5,7 @@ import { response } from 'super-sitemap/sveltekit';
 
 export const GET: RequestHandler = async () => {
   return await response({
-    origin: 'https://nickolasddiaz.github.io'
+    origin: 'https://nickolasddiaz.github.io',
+    excludeRoutePatterns: [/^\/portfolio\/leetcode\//]
   });
 };

@@ -3,6 +3,7 @@
   import FullScreenIframe from '#lib/components/FullScreenIframe.svelte';
   import type Accordiontype from '#lib/stores/accordion_tabs_types.ts';
   import CodeBlock from '#lib/components/CodeBlock.svelte';
+  import resolveHref from '#lib/utils/resolveHref.js';
 
   interface Props {
     data: Accordiontype[];
@@ -25,6 +26,8 @@
         return 'glsl';
       case 'vert':
         return 'glsl';
+      case 'm':
+        return 'matlab';
       default:
         return exten ?? 'txt';
     }
@@ -42,7 +45,9 @@
               {#await fetch(tab.resource).then((res) => res.text())}
                 <p>Loading code...</p>
               {:then codeText}
-                <CodeBlock code={codeText} lang={getextention(tab.resource)} />
+                <div class="max-h-dvh overflow-y-scroll">
+                  <CodeBlock code={codeText} lang={getextention(tab.resource)} />
+                </div>
               {:catch error}
                 <p>Error loading file: {error.message}</p>
               {/await}
@@ -55,3 +60,9 @@
     </AccordionItem>
   {/each}
 </Accordion>
+
+{#each data as accord (accord.header)}
+  {#each accord.tab_list as tab (tab.tab_name)}
+    <a href={resolveHref(tab.resource)} title={tab.tab_name}></a>
+  {/each}
+{/each}

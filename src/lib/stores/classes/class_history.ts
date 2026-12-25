@@ -8,6 +8,7 @@ export const class_showcase: Record<string, string> = {
   IT: '/classes/IT',
   Languages: '/classes/programming_languages',
   'Machine Learning': '/classes/machine_learning',
+  Math: '/classes/math',
   'Operating Systems': '/classes/operating_systems',
   Python: '/classes/py',
   'Senior Design': '/classes/senior_design',

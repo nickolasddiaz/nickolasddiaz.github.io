@@ -21,7 +21,8 @@ export function getHighlighter() {
         import('@shikijs/langs/glsl'),
         import('@shikijs/langs/sql'),
         import('@shikijs/langs/asm'),
-        import('@shikijs/langs/sh')
+        import('@shikijs/langs/sh'),
+        import('@shikijs/langs/matlab')
       ],
       engine: createJavaScriptRegexEngine()
     });
